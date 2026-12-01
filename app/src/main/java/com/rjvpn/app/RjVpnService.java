@@ -17,7 +17,7 @@ public class RjVpnService extends VpnService {
         super.onCreate();
         if (Build.VERSION.SDK_INT >= 26) {
             NotificationChannel channel = new NotificationChannel(CHANNEL, "RJ VPN status", NotificationManager.IMPORTANCE_LOW);
-            channel.setDescription("Shows when RJ VPN permission/service status is active.");
+            channel.setDescription("Shows RJ VPN setup and connection status.");
             getSystemService(NotificationManager.class).createNotificationChannel(channel);
         }
     }
@@ -29,7 +29,7 @@ public class RjVpnService extends VpnService {
             Notification.Builder b = Build.VERSION.SDK_INT >= 26 ? new Notification.Builder(this, CHANNEL) : new Notification.Builder(this);
             Notification n = b.setSmallIcon(android.R.drawable.ic_lock_lock)
                 .setContentTitle("RJ VPN")
-                .setContentText("Permission active • Tunnel server not configured")
+                .setContentText("Setup required • VPN server profile missing")
                 .setOngoing(true).setContentIntent(pi).build();
             startForeground(NOTIFICATION_ID, n);
         } else {
