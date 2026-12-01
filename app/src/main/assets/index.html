@@ -7,13 +7,13 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif;-webkit-tap-highlight-color:transparent}
 body{background:#050a14;display:flex;justify-content:center}
-.app{width:100%;max-width:430px;min-height:100vh;background:linear-gradient(180deg,#101d33,#0a1428 40%,#081120);color:#fff;position:relative;padding-bottom:120px;overflow:hidden}
+.app{width:100%;max-width:430px;min-height:100vh;background:radial-gradient(ellipse at 12% 12%,rgba(18,184,166,.22),transparent 34%),radial-gradient(ellipse at 88% 30%,rgba(99,102,241,.20),transparent 32%),linear-gradient(155deg,#071c28 0%,#0a1022 48%,#10152d 100%);color:#fff;position:relative;padding-bottom:120px;overflow:hidden}
 .top{padding:14px 18px 0;display:flex;justify-content:space-between;align-items:center;position:relative;z-index:3}
 .menu{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);display:flex;flex-direction:column;gap:5px;align-items:center;justify-content:center;cursor:pointer}
 .menu i{display:block;width:18px;height:2px;background:#cbd5e1;border-radius:2px}.menu i:nth-child(2){width:12px;margin-left:-6px}
 .upgrade{display:flex;gap:6px;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.15);padding:8px 14px;border-radius:30px;font-weight:700;font-size:14px}.upgrade b{color:#ffcc00}
-.map{height:260px;position:relative;margin-top:-18px;background-image:radial-gradient(circle,#2a5a8a 1px,transparent 1.5px);background-size:14px 14px;mask-image:radial-gradient(ellipse at center,black 60%,transparent 95%)}
-.map:before{content:"";position:absolute;left:12%;top:45%;width:78%;height:100px;border-top:2px solid rgba(255,255,255,.35);border-radius:50%;transform:rotate(-8deg)}
+.map{height:260px;position:relative;margin-top:-18px;background:radial-gradient(ellipse at 50% 55%,rgba(20,184,166,.16),transparent 58%);}
+.map:before{content:"RJ";position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);font-size:74px;font-weight:900;letter-spacing:8px;color:rgba(148,230,220,.09);text-shadow:0 0 36px rgba(20,184,166,.22)}
 .dot{position:absolute;width:10px;height:10px;background:#4aa8ff;border-radius:50%;box-shadow:0 0 12px #4aa8ff}
 .pinUS{position:absolute;left:22%;top:38%;width:38px;height:38px;border-radius:50%;border:2px solid #fff;background:#0f243f;display:flex;align-items:center;justify-content:center}
 .pinUS span{width:22px;height:14px;border-radius:2px;background:linear-gradient(180deg,#b22234 0 15%,#fff 15% 30%,#b22234 30% 45%,#fff 45% 60%,#b22234 60% 75%,#fff 75% 85%,#b22234 85%);position:relative;overflow:hidden}.pinUS span:before{content:"";position:absolute;left:0;top:0;width:9px;height:8px;background:#3c3b6e}
@@ -57,11 +57,7 @@ body{background:#050a14;display:flex;justify-content:center}
 <div class="card" onclick="openServer()"><label>SERVER LOCATION <span>▾</span></label><h3 id="serverName">United States Free 1</h3><div class="flagRow"><div class="flag"></div><div class="flagText" id="serverDesc">US, Buffalo, US East, CentrixNodes LLC</div></div></div>
 <div class="card" onclick="openSheet()"><label>TUNNEL PROTOCOL <span>▾</span></label><h3 id="protoTitle" style="font-size:15px">VPN profile (server required)</h3><div class="flagRow"><div class="docIcon"><div></div></div><div class="protoText"><b id="protoSub">Select a configured VPN endpoint</b></div></div><div class="toggleRow"><span>Custom</span><div class="switch"></div></div></div>
 </div>
-<div class="quick"><div class="quickHead"><span>QUICK TOOLS</span><b>Edit</b></div><div class="tools">
-<div class="tool" onclick="runTool('Pinger')"><div><svg viewBox="0 0 24 24"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg></div><p>Pinger</p></div>
-<div class="tool" onclick="runTool('Speedtest')"><div><svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 100-6 3 3 0 000 6z"/><path d="M4 14a9 9 0 0116 0"/></svg></div><p>Speedtest</p></div>
-<div class="tool" onclick="runTool('Hotspot')"><div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M8 8a6 6 0 018 0M5 5a10 10 0 0114 0"/></svg></div><p>Hotspot</p></div>
-<div class="tool" onclick="runTool('IP Checker')"><div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18"/></svg></div><p>IP Checker</p></div></div></div>
+<!-- QUICK TOOLS REMOVED -->
 
 <!-- ADMIN PANEL v3 -->
 <div class="adminBar" onclick="toggleAdmin()"><div><b>ADMIN PANEL v3 - ALL LOCATION + LIMIT SPEED</b><br><span>Manage servers, speed limit Mbps / Kbps, users</span></div><span>OPEN ›</span></div>
@@ -113,19 +109,20 @@ body{background:#050a14;display:flex;justify-content:center}
 
 <div id="usagePage" class="page">
 <h2 style="color:#ff5a5a;font-size:22px">USAGE</h2>
-<div class="usageCard" style="margin-top:14px"><div style="display:flex;gap:22px"><b style="border-bottom:3px solid #ff5a5a;padding-bottom:6px">DAY</b><span style="color:#94a3b8">WEEK</span><span style="color:#94a3b8">MONTH</span></div><p style="color:#94a3b8;margin-top:12px;font-size:14px">Upgrade to unlock weekly and monthly usage insights.</p></div>
-<div class="usageCard"><h3>Your Highlights</h3><div class="hl"><div><b>2h 07m 03s</b><br><span>Longest Session</span></div><div><b>1.3 MB/s</b><br><span>Peak Speed</span></div><div><b>13d</b><br><span>Active Streak</span></div></div></div>
-<div class="usageCard"><div style="display:flex;justify-content:space-between"><div><h3>Connection Summary</h3><p style="color:#94a3b8;font-size:13px">Nov 30</p></div><div style="text-align:right;color:#ff5a5a;font-size:12px;font-weight:700">65% less traffic<br>than yesterday</div></div><p style="color:#94a3b8;font-size:12px;margin-top:14px">TOTAL TRAFFIC</p><b style="font-size:32px">101.8 MB</b><div class="bar"><i></i><i></i></div><div style="display:flex;justify-content:space-between;font-size:14px"><span>85.9 MB Download</span><span>15.9 MB Upload</span></div></div>
-<div class="usageCard"><h3>Usage Breakdown</h3><div style="display:flex;gap:16px;align-items:center"><div class="donut"><div>Total<br><b>101.8 MB</b></div></div><div style="font-size:13px;line-height:1.6"><span style="color:#ff5a5a">●</span> United States Free 1: 94.4 MB<br><span style="color:#38bdf8">●</span> United Kingdom Free: 7.4 MB</div></div></div>
+<div class="usageCard" style="margin-top:14px"><h3>Live data usage</h3><p style="color:#94a3b8;margin-top:10px">Usage is measured only while a real VPN tunnel is connected. No artificial data limit is applied.</p><div class="hl"><div><b id="usageDown">0 B</b><br><span>Downloaded</span></div><div><b id="usageUp">0 B</b><br><span>Uploaded</span></div><div><b id="usageTotal">0 B</b><br><span>Total traffic</span></div></div></div>
+<div class="usageCard"><h3>Session</h3><p id="usageSession" style="color:#94a3b8;margin-top:10px">No VPN session recorded yet.</p></div></div><div style="font-size:13px;line-height:1.6"><span style="color:#ff5a5a">●</span> United States Free 1: 94.4 MB<br><span style="color:#38bdf8">●</span> United Kingdom Free: 7.4 MB</div></div></div>
 </div>
 
 <div class="nav"><div class="navInner">
-<div class="navItem" onclick="showPage('home',this)"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>Tools</div>
+<div class="navItem active" onclick="showPage('home',this)"><svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V21H3zM9 21v-7h6v7"/></svg>Home</div>
 <div class="navItem" id="usageNav" onclick="showPage('usage',this)"><svg viewBox="0 0 24 24"><path d="M3 17l5-6 4 4 5-8 4 4"/></svg>Usage<span class="dotRed"></span></div>
 <div class="startWrap"><button class="startBtn" id="startBtn" onclick="toggleVPN()"><svg viewBox="0 0 24 24"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg><span id="startLabel">START</span></button></div>
-<div class="navItem"><svg viewBox="0 0 24 24"><path d="M6 3h12v18H6zM9 7h6M9 11h6M9 15h6"/></svg>Logs</div>
-<div class="navItem"><svg viewBox="0 0 24 24"><path d="M12 8a4 4 0 100 8 4 4 0 000-8zM4 20l4-4M20 4l-4 4"/></svg>Settings</div>
+<div class="navItem" id="logsNav" onclick="showPage('logs',this)"><svg viewBox="0 0 24 24"><path d="M6 3h12v18H6zM9 7h6M9 11h6M9 15h6"/></svg>Logs</div>
+<div class="navItem" id="settingsNav" onclick="showPage('settings',this)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.9l.1.1-1.7 1.7-.1-.1a1.7 1.7 0 00-1.9-.3 1.7 1.7 0 00-1 1.5v.2h-2.4v-.2a1.7 1.7 0 00-1-1.5 1.7 1.7 0 00-1.9.3l-.1.1L8 17l.1-.1a1.7 1.7 0 00.3-1.9 1.7 1.7 0 00-1.5-1H6.7v-2.4h.2a1.7 1.7 0 001.5-1 1.7 1.7 0 00-.3-1.9L8 8.6l1.7-1.7.1.1a1.7 1.7 0 001.9.3 1.7 1.7 0 001-1.5v-.2h2.4v.2a1.7 1.7 0 001 1.5 1.7 1.7 0 001.9-.3l.1-.1 1.7 1.7-.1.1a1.7 1.7 0 00-.3 1.9 1.7 1.7 0 001.5 1h.2V14h-.2a1.7 1.7 0 00-1.4 1z"/></svg>Settings</div>
 </div></div></div>
+
+<div id="logsPage" class="page"><h2 style="color:#64d8ff;font-size:22px">CONNECTION LOGS</h2><div class="usageCard" style="margin-top:14px"><p id="logEmpty" style="color:#94a3b8">No connection events yet.</p><div id="logList"></div><button onclick="clearLogs()" style="margin-top:12px;padding:10px 14px;border-radius:10px;border:1px solid #36506e;background:#14243f;color:#fff">Clear logs</button></div></div>
+<div id="settingsPage" class="page"><h2 style="color:#64d8ff;font-size:22px">SETTINGS</h2><div class="usageCard" style="margin-top:14px"><h3>App preferences</h3><label style="display:flex;justify-content:space-between;padding:14px 0;color:#dbe6f3">Connection notifications <input type="checkbox" id="notifSetting" checked></label><label style="display:flex;justify-content:space-between;padding:14px 0;color:#dbe6f3">Auto reconnect <input type="checkbox" id="reconnectSetting"></label><label style="display:flex;justify-content:space-between;padding:14px 0;color:#dbe6f3">Dark appearance <input type="checkbox" id="darkSetting" checked></label></div><div class="usageCard"><h3>VPN profile</h3><p style="color:#94a3b8;margin-top:8px">Import a valid provider profile before connecting. A server name alone cannot create a VPN tunnel.</p><p style="color:#fbbf24;margin-top:10px;font-size:12px">The supplied encrypted settings text has not been imported because its app/protocol format is unknown.</p></div><div class="usageCard"><h3>About RJ VPN</h3><p style="color:#94a3b8;margin-top:8px">Version 1.1 · Android app shell</p></div></div>
 
 <div class="sheet" id="sheet" onclick="if(event.target==this)closeSheet()"><div class="sheetBox"><div class="handle"></div><div class="sheetHead"><div><h2>Select Tunnel Protocol</h2><p>Select protocol for connection</p></div><div style="display:flex;gap:10px;align-items:center"><div class="phBtn"><i></i> PH ▾</div></div></div><div class="tabs" id="tabs"></div><div class="list" id="list"></div></div></div>
 <div class="sheet" id="serverSheetWrap" onclick="if(event.target==this)closeServer()"><div class="sheetBox"><div class="handle"></div><div class="sheetHead"><div><h2>Select Server Location</h2><p>Select your desired server</p></div></div><div class="tabs" id="srvTabs"></div><div class="list" id="srvList"></div></div></div>
@@ -172,24 +169,27 @@ function renderSrvTabs(){[...srvTabs.children].forEach((c,i)=>c.classList.toggle
 function renderSrvList(){let l=document.getElementById('srvList');l.innerHTML='<div class="listTitle">'+(curSrvTab=='ALL'?'ALL SERVERS':'STANDARD - '+curSrvTab)+'</div>';let list=SERVERS.filter(s=>curSrvTab=='ALL'||s.cat==curSrvTab);if(curSrvTab=='FAVORITES')list=[SERVERS[1]];list.forEach(s=>{let d=document.createElement('div');d.className='item'+(s.name=='United States Free 1'?' sel':'');d.innerHTML='<div class="srvFlag" style="background:'+s.bg+';color:'+(s.flag=='JP'?'#000':'#fff')+'">'+s.flag+'</div><div><h4>'+s.name+'</h4><p>'+s.desc+'</p><p style="color:#4ade80">Usage: '+s.usage+' • Limit: '+formatSpeed(serverLimits[s.name])+'</p></div>'+(s.cat!=='PUBLIC' && s.cat!=='GAMING' && s.name!=='US PRO 1' ? '' : '')+'<div class="pingTag">'+s.ping+' ms<br><span style="font-size:9px">LATENCY</span></div>';d.onclick=()=>{pickServer(s)};l.appendChild(d)})}
 function pickServer(s){document.getElementById('serverName').textContent=s.name;document.getElementById('serverDesc').textContent=s.desc;curPing=s.ping;closeServer()}
 function openServer(){document.getElementById('serverSheetWrap').classList.add('open');renderSrvTabs();renderSrvList()}function closeServer(){document.getElementById('serverSheetWrap').classList.remove('open')}
-function showPage(p,el){document.getElementById('homePage').style.display=p=='home'?'block':'none';document.getElementById('usagePage').classList.toggle('show',p=='usage');document.getElementById('usageNav').classList.toggle('active',p=='usage');if(p=='usage')document.getElementById('usagePage').scrollIntoView()}
+function showPage(p,el){['home','usage','logs','settings'].forEach(k=>{const e=document.getElementById(k+'Page');if(k==='home')e.style.display=p==='home'?'block':'none';else e.classList.toggle('show',p===k)});document.querySelectorAll('.navItem').forEach(n=>n.classList.remove('active'));if(el)el.classList.add('active');if(p!=='home')document.getElementById(p+'Page').scrollIntoView({block:'start'});}
 function toggleVPN(){
   if(!window.Android){alert('Open this app in the Android APK to request VPN permission.');return;}
-  if(!connected){window.Android.startVpn();}
+  if(!connected){addLog('Start requested','Requesting Android VPN permission.');window.Android.startVpn();}
   else{window.Android.stopVpn();}
 }
 function onVpnStatus(status,message){
   const btn=document.getElementById('startBtn'),label=document.getElementById('startLabel');
   if(status==='ready'){
-    connected=true;btn.classList.add('stop');label.textContent='STOP';
-    alert(message || 'VPN permission granted. A real tunnel server is not configured yet.');
+    connected=false;btn.classList.remove('stop');label.textContent='START';
+    addLog('Permission granted',message||'VPN permission granted; tunnel setup still required.');
+    alert(message||'Server profile required. No VPN tunnel was started.');
   }else if(status==='stopped'||status==='denied'||status==='error'){
     connected=false;btn.classList.remove('stop');label.textContent='START';
+    addLog(status.toUpperCase(),message||'');
     if(message) alert(message);
   }
 }
-
-function runTool(n){alert(n+'\nPing: '+(curPing+Math.floor(Math.random()*8))+' ms\nServer: '+document.getElementById('serverName').textContent)}
+function addLog(title,detail){const box=document.getElementById('logList');const empty=document.getElementById('logEmpty');if(empty)empty.style.display='none';const row=document.createElement('div');row.style.cssText='padding:12px 0;border-bottom:1px solid rgba(255,255,255,.08)';row.innerHTML='<b style="color:#dbeafe">'+title+'</b><p style="color:#94a3b8;font-size:12px;margin-top:4px">'+new Date().toLocaleString()+'</p><p style="color:#9fb0c8;font-size:13px;margin-top:4px"></p>';row.lastElementChild.textContent=detail||'No details';box.prepend(row);}
+function clearLogs(){document.getElementById('logList').innerHTML='';document.getElementById('logEmpty').style.display='block';}
+function runTool(n){addLog(n+' requested','Diagnostic tools are disabled until a real tunnel is configured.');alert(n+' is unavailable until a VPN tunnel is configured.');}
 function toggleAdmin(){let p=document.getElementById('adminPanel');p.style.display=p.style.display=='block'?'none':'block'}
 function adminLogin(){if(document.getElementById('adminPass').value=='rj123'){document.getElementById('adminContent').style.display='block';renderAdminServers()}else alert('Wrong Password! Hint: rj123')}
 function setUnit(unit){currentUnit=unit;document.getElementById('btnKbps').style.background=unit==='Kbps'?'#ffbd1f':'#1e2e4a';document.getElementById('btnKbps').style.color=unit==='Kbps'?'#000':'#fff';document.getElementById('btnMbps').style.background=unit==='Mbps'?'#ffbd1f':'#1e2e4a';document.getElementById('btnMbps').style.color=unit==='Mbps'?'#000':'#fff';document.getElementById('globalUnitLabel').textContent=unit;renderAdminServers()}
@@ -210,7 +210,6 @@ function setSrvLimit(name,kbps){serverLimits[name]=kbps;document.getElementById(
 function quickGlobal(val,unit){document.getElementById('globalValue').value=val;setUnit(unit);applyGlobal()}
 function applyGlobal(){let v=parseFloat(document.getElementById('globalValue').value)||0;let kbps=currentUnit==='Mbps'?Math.round(v*1000):Math.round(v);SERVERS.forEach(s=>serverLimits[s.name]=kbps);document.getElementById('globalSpeedTxt').textContent=formatSpeed(kbps);document.getElementById('adminLog').textContent='> GLOBAL limit set to '+formatSpeed(kbps)+' for ALL '+SERVERS.length+' servers';if(window.Android)window.Android.setSpeedLimit(kbps);renderAdminServers()}
 function addUser(){let u=document.getElementById('newUser').value||'NewUser';let plan=document.getElementById('userPlan').value;let limit=plan==='FREE'?'512 Kbps':plan==='VIP'?'50 Mbps':'No Limit';document.getElementById('adminLog').textContent='> Added user: '+u+' | Plan: '+plan+' | Limit: '+limit+' | Broadcast: '+document.getElementById('bcast').value;alert('User Added: '+u+'\nPlan: '+plan+'\nSpeed Limit: '+limit)}
-function onVpnStatus(status,ping,down,up){document.getElementById('pingTxt').innerHTML=ping+' <span>ms</span>';document.getElementById('downTxt').innerHTML=down+' <span>Mbps</span>';document.getElementById('upTxt').textContent=up}
 renderTabs();renderList();renderSrvTabs();renderSrvList();
 </script>
 </body>
