@@ -1,4 +1,4 @@
-name: Build RJ VPN APK
+name: Build Speed Limiter with gVisor packet engine
 on:
   push:
     branches: [ "rjvpn-android-rebuild" ]
@@ -6,21 +6,53 @@ on:
 permissions:
   contents: read
 jobs:
-  build:
+  build-gvisor-apk:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - name: Checkout app repository
+        uses: actions/checkout@v4
+        with:
+          path: app-repo
+      - name: Checkout NetValve gVisor engine source
+        uses: actions/checkout@v4
+        with:
+          repository: IEAmir/NetValve
+          ref: main
+          path: engine-src
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
-      - uses: gradle/actions/setup-gradle@v4
+      - name: Set up Go toolchain
+        uses: actions/setup-go@v5
         with:
-          gradle-version: '8.9'
-      - name: Build debug APK
-        run: gradle --no-daemon assembleDebug
-      - uses: actions/upload-artifact@v4
+          go-version: '1.25.x'
+          cache-dependency-path: engine-src/netstack/go.sum
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+      - name: Install Android NDK
+        run: |
+          sdkmanager "platforms;android-35" "build-tools;35.0.0" "ndk;27.2.12479018"
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/27.2.12479018" >> "$GITHUB_ENV"
+      - name: Build gVisor native AAR
+        working-directory: engine-src/netstack
+        run: |
+          chmod +x build-aar.sh
+          ./build-aar.sh arm64
+      - name: Build production gVisor APK
+        working-directory: engine-src
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon :app:assembleDebug -Pnetvalve.netstack=true
+          test -s app/build/outputs/apk/debug/app-debug.apk
+          unzip -l app/build/outputs/apk/debug/app-debug.apk | grep -E 'lib/arm64-v8a/libgojni.so'
+      - name: Run engine and policy unit tests
+        working-directory: engine-src
+        run: ./gradlew --no-daemon :app:testDebugUnitTest -Pnetvalve.netstack=true
+      - name: Upload gVisor-enabled APK
+        uses: actions/upload-artifact@v4
         with:
-          name: RJ-VPN-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          name: SpeedLimiter-gVisor-arm64-debug
+          path: engine-src/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
