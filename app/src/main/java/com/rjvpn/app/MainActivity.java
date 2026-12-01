@@ -67,7 +67,7 @@ public class MainActivity extends Activity {
     @Override protected void onActivityResult(int request, int result, Intent data) {
         super.onActivityResult(request, result, data);
         if (request == VPN_REQUEST) {
-            if (result == RESULT_OK) reportEngineUnavailable();
+            if (result == RESULT_OK) jsStatus("permission", "VPN permission granted. The packet-forwarding engine is not installed yet, so no VPN tunnel or system-wide speed limit is active.");
             else jsStatus("denied", "VPN permission was not granted. The limiter is not running.");
         }
     }
