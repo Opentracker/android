@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>RJ VPN v3</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:#050a14;display:flex;justify-content:center}
+.app{width:100%;max-width:430px;min-height:100vh;background:linear-gradient(180deg,#101d33,#0a1428 40%,#081120);color:#fff;position:relative;padding-bottom:120px;overflow:hidden}
+.top{padding:14px 18px 0;display:flex;justify-content:space-between;align-items:center;position:relative;z-index:3}
+.menu{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);display:flex;flex-direction:column;gap:5px;align-items:center;justify-content:center;cursor:pointer}
+.menu i{display:block;width:18px;height:2px;background:#cbd5e1;border-radius:2px}.menu i:nth-child(2){width:12px;margin-left:-6px}
+.upgrade{display:flex;gap:6px;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.15);padding:8px 14px;border-radius:30px;font-weight:700;font-size:14px}.upgrade b{color:#ffcc00}
+.map{height:260px;position:relative;margin-top:-18px;background-image:radial-gradient(circle,#2a5a8a 1px,transparent 1.5px);background-size:14px 14px;mask-image:radial-gradient(ellipse at center,black 60%,transparent 95%)}
+.map:before{content:"";position:absolute;left:12%;top:45%;width:78%;height:100px;border-top:2px solid rgba(255,255,255,.35);border-radius:50%;transform:rotate(-8deg)}
+.dot{position:absolute;width:10px;height:10px;background:#4aa8ff;border-radius:50%;box-shadow:0 0 12px #4aa8ff}
+.pinUS{position:absolute;left:22%;top:38%;width:38px;height:38px;border-radius:50%;border:2px solid #fff;background:#0f243f;display:flex;align-items:center;justify-content:center}
+.pinUS span{width:22px;height:14px;border-radius:2px;background:linear-gradient(180deg,#b22234 0 15%,#fff 15% 30%,#b22234 30% 45%,#fff 45% 60%,#b22234 60% 75%,#fff 75% 85%,#b22234 85%);position:relative;overflow:hidden}.pinUS span:before{content:"";position:absolute;left:0;top:0;width:9px;height:8px;background:#3c3b6e}
+.pinPH{position:absolute;right:12%;top:48%;width:38px;height:38px;border-radius:50%;border:2px solid #fff;background:#0f243f;display:flex;align-items:center;justify-content:center}.pinPH i{width:20px;height:20px;border-radius:50%;background:#3b82f6;display:block}
+.goal{padding:0 18px;margin-top:-10px}.goal small{letter-spacing:1px;color:#9fb0c8;font-weight:700;font-size:12px}.goal p{font-size:14px;margin:8px 0 10px;color:#dbe6f3;max-width:68%;line-height:1.4}
+.unlock{position:absolute;right:16px;top:308px;background:#ffbd1f;color:#111;border:none;padding:10px 14px;border-radius:30px;font-weight:800;font-size:13px;box-shadow:0 8px 20px rgba(255,189,31,.35);cursor:pointer}
+.progress{height:3px;background:rgba(255,255,255,.1);border-radius:10px;overflow:hidden}.progress div{width:4%;height:100%;background:#7ee787}
+.cards{padding:14px 16px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:linear-gradient(145deg,#132741,#0d1a30);border:1px solid rgba(255,255,255,.06);border-radius:18px;padding:15px;box-shadow:0 12px 28px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08);cursor:pointer;min-height:170px}
+.card label{font-size:11px;letter-spacing:1px;color:#8fa3bd;font-weight:700;display:flex;justify-content:space-between}.card h3{font-size:16px;margin:12px 0 10px;line-height:1.2}
+.flagRow{display:flex;gap:10px;align-items:center}.flag{width:52px;height:52px;border-radius:50%;background:linear-gradient(180deg,#b22234 0 15%,#fff 15% 30%,#b22234 30% 45%,#fff 45% 60%,#b22234 60% 75%,#fff 75% 85%,#b22234 85%);position:relative;overflow:hidden;flex-shrink:0}.flag:before{content:"";position:absolute;left:0;top:0;width:22px;height:28px;background:#3c3b6e}
+.flagText{font-size:13px;color:#cbd5e1;line-height:1.3}.docIcon{width:52px;height:52px;border-radius:50%;background:#1a2a44;border:2px solid #ff4d5e;display:flex;align-items:center;justify-content:center;flex-shrink:0}.docIcon div{width:28px;height:32px;background:#ffcc4d;border-radius:4px;position:relative}.docIcon div:before{content:"";position:absolute;left:6px;top:7px;right:6px;height:2px;background:#8a6a00;box-shadow:0 6px 0 #8a6a00,0 12px 0 #8a6a00}
+.protoText{font-size:13px;color:#cbd5e1}.toggleRow{margin-top:14px;display:flex;justify-content:space-between;align-items:center;color:#8fa3bd;font-size:13px;font-weight:700}.switch{width:52px;height:30px;background:#1e2e4a;border-radius:30px;position:relative;border:1px solid rgba(255,255,255,.15)}.switch:after{content:"";position:absolute;left:4px;top:3px;width:22px;height:22px;background:#b0becf;border-radius:50%}
+.quick{padding:2px 18px}.quickHead{display:flex;justify-content:space-between;margin-bottom:14px}.quickHead span{font-size:13px;letter-spacing:1px;color:#8fa3bd;font-weight:700}.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}.tool div{width:56px;height:56px;margin:0 auto;background:#13233c;border-radius:16px;display:flex;align-items:center;justify-content:center}.tool svg{width:28px;height:28px;stroke:#e2e8f0;fill:none;stroke-width:1.8}.tool p{font-size:12px;color:#aebfd6;margin-top:8px}
+.statsBar{margin:14px 18px 0;background:#0f1f38;border-radius:14px;padding:12px;display:none;grid-template-columns:1fr 1fr 1fr;gap:8px;text-align:center;border:1px solid rgba(0,255,136,.2)}.statsBar.show{display:grid}.statsBar small{color:#8fa3bd;font-size:10px}.statsBar b{font-size:16px;display:block}.statsBar b span{font-size:10px;color:#00e5ff}
+.page{display:none;padding:14px 18px}.page.show{display:block}
+.usageCard{background:#0f1f38;border-radius:18px;padding:16px;margin-bottom:12px}.usageCard h3{font-size:20px}.hl{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:14px}.hl b{font-size:16px}.hl span{font-size:12px;color:#94a3b8}
+.bar{height:10px;background:#1e2e4a;border-radius:10px;overflow:hidden;margin:14px 0;display:flex}.bar i:first-child{width:85%;background:#4ade80}.bar i:last-child{width:15%;background:#38bdf8}
+.donut{width:150px;height:150px;border-radius:50%;background:conic-gradient(#ff5a5a 0 93%,#38bdf8 93% 100%);display:flex;align-items:center;justify-content:center;margin:16px 0}.donut div{width:92px;height:92px;background:#0f1f38;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:12px}.donut b{font-size:15px}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;padding:10px 14px 14px;z-index:30}.navInner{background:linear-gradient(180deg,#14243f,#0b162a);border-radius:26px;padding:8px 10px;display:flex;align-items:flex-end;justify-content:space-between;border:1px solid rgba(255,255,255,.08);box-shadow:0 -10px 30px rgba(0,0,0,.5)}
+.navItem{flex:1;text-align:center;color:#9fb0c8;font-size:11px;font-weight:700;cursor:pointer;padding:8px 0}.navItem svg{width:24px;height:24px;display:block;margin:0 auto 4px;stroke:#cbd5e1;fill:none;stroke-width:1.7}.navItem.active{color:#ff5a5a}.navItem .dotRed{width:7px;height:7px;background:#ff4d5e;border-radius:50%;display:inline-block;margin-left:2px}
+.startWrap{width:86px;height:86px;margin-top:-48px;position:relative;flex-shrink:0}.startBtn{width:86px;height:86px;border-radius:50%;border:none;background:radial-gradient(circle at 30% 25%,#ff7a7a,#ff2e4d 55%,#c9183a);color:#fff;font-weight:900;font-size:11px;cursor:pointer;box-shadow:0 12px 28px rgba(255,46,77,.55),inset 0 4px 8px rgba(255,255,255,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}.startBtn svg{width:28px;height:28px;fill:#fff}.startBtn.stop{background:radial-gradient(circle at 30% 25%,#ffcc4d,#ff9500 60%,#cc6a00)}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;z-index:50;align-items:flex-end;justify-content:center}.sheet.open{display:flex}.sheetBox{width:100%;max-width:430px;background:#0e1a30;border-radius:26px 26px 0 0;max-height:90vh;overflow:hidden;display:flex;flex-direction:column;padding-bottom:20px}.handle{width:48px;height:5px;background:#334155;border-radius:20px;margin:10px auto}.sheetHead{padding:6px 18px 12px;display:flex;justify-content:space-between;align-items:flex-start}.sheetHead h2{font-size:22px}.sheetHead p{font-size:13px;color:#8fa3bd;margin-top:3px}.phBtn{display:flex;gap:6px;align-items:center;border:1px solid rgba(255,255,255,.15);padding:8px 12px;border-radius:30px;font-weight:800}.phBtn i{width:18px;height:12px;background:linear-gradient(180deg,#0038a8 50%,#ce1126 50%);display:block;border-radius:2px}
+.tabs{display:flex;gap:22px;overflow-x:auto;padding:6px 18px;scrollbar-width:none;border-bottom:1px solid rgba(255,255,255,.06)}.tabs button{background:none;border:none;color:#8fa3bd;font-weight:800;font-size:15px;padding:8px 0;white-space:nowrap;cursor:pointer}.tabs button.on{color:#fff;border-bottom:3px solid #ff4d5e}
+.list{overflow-y:auto;padding:10px 14px}.listTitle{font-size:13px;letter-spacing:1px;color:#8fa3bd;font-weight:700;margin:8px 4px}.item{display:flex;gap:12px;align-items:center;background:#12233d;border:1px solid rgba(255,255,255,.04);padding:12px;border-radius:16px;margin-bottom:10px;cursor:pointer}.item.sel{border-color:#3b82f6;box-shadow:0 0 0 1px #3b82f6}.item .docIcon{width:46px;height:46px}.item h4{font-size:15px}.item p{font-size:12px;color:#94a3b8;margin-top:3px;line-height:1.3}.badge{margin-left:auto;min-width:78px;text-align:center;padding:8px 10px;border-radius:30px;font-size:12px;font-weight:800;border:1.5px solid #ccc;flex-shrink:0}.badge.SSL{border-color:#4ade80;color:#4ade80}.badge.WS{border-color:#ffcc00;color:#ffcc00}.badge.V2RAY{border-color:#a78bfa;color:#a78bfa}.badge.HTTP{border-color:#cbd5e1;color:#cbd5e1}
+.srvFlag{width:52px;height:52px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;position:relative;overflow:hidden}.pingTag{margin-left:auto;font-size:12px;color:#ff5a5a;font-weight:800;text-align:right;line-height:1.3;flex-shrink:0}.lock{font-size:20px;color:#94a3b8}
+.adminBar{margin:12px 18px 0;background:#1a1a2e;border:1px dashed #ffcc00;border-radius:14px;padding:12px;display:flex;justify-content:space-between;align-items:center;cursor:pointer}.adminBar b{color:#ffcc00;font-size:13px}.adminBar span{font-size:12px;color:#cbd5e1}
+#adminPanel input,#adminPanel select{width:100%;padding:11px;border:1px solid #ddd;border-radius:10px;margin:6px 0}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="top"><div class="menu"><i></i><i></i><i></i></div><div class="upgrade"><b>✦</b> Upgrade</div></div>
+
+<div id="homePage">
+<div class="map"><div class="dot" style="left:18%;top:30%"></div><div class="dot" style="left:55%;top:22%"></div><div class="dot" style="left:68%;top:32%"></div><div class="dot" style="left:60%;top:48%"></div><div class="pinUS"><span></span></div><div class="pinPH"><i></i></div></div>
+<div class="goal"><small>DAILY SERVER GOAL</small><p>Server list preview. A working VPN tunnel requires a configured VPN server.</p><div class="progress"><div></div></div></div>
+<button class="unlock" onclick="alert('Watch Ad to Unlock Gaming Servers')">Unlock Gaming</button>
+<div class="statsBar" id="statsBar"><div><small>PING</small><b id="pingTxt">-- <span>ms</span></b></div><div><small>DOWNLOAD</small><b id="downTxt">0.0 <span>Mbps</span></b></div><div><small>TIME</small><b id="upTxt">00:00</b></div></div>
+<div class="cards">
+<div class="card" onclick="openServer()"><label>SERVER LOCATION <span>▾</span></label><h3 id="serverName">United States Free 1</h3><div class="flagRow"><div class="flag"></div><div class="flagText" id="serverDesc">US, Buffalo, US East, CentrixNodes LLC</div></div></div>
+<div class="card" onclick="openSheet()"><label>TUNNEL PROTOCOL <span>▾</span></label><h3 id="protoTitle" style="font-size:15px">VPN profile (server required)</h3><div class="flagRow"><div class="docIcon"><div></div></div><div class="protoText"><b id="protoSub">Select a configured VPN endpoint</b></div></div><div class="toggleRow"><span>Custom</span><div class="switch"></div></div></div>
+</div>
+<div class="quick"><div class="quickHead"><span>QUICK TOOLS</span><b>Edit</b></div><div class="tools">
+<div class="tool" onclick="runTool('Pinger')"><div><svg viewBox="0 0 24 24"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg></div><p>Pinger</p></div>
+<div class="tool" onclick="runTool('Speedtest')"><div><svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 100-6 3 3 0 000 6z"/><path d="M4 14a9 9 0 0116 0"/></svg></div><p>Speedtest</p></div>
+<div class="tool" onclick="runTool('Hotspot')"><div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M8 8a6 6 0 018 0M5 5a10 10 0 0114 0"/></svg></div><p>Hotspot</p></div>
+<div class="tool" onclick="runTool('IP Checker')"><div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18"/></svg></div><p>IP Checker</p></div></div></div>
+
+<!-- ADMIN PANEL v3 -->
+<div class="adminBar" onclick="toggleAdmin()"><div><b>ADMIN PANEL v3 - ALL LOCATION + LIMIT SPEED</b><br><span>Manage servers, speed limit Mbps / Kbps, users</span></div><span>OPEN ›</span></div>
+<div id="adminPanel" style="display:none;margin:12px 18px 0;background:#fff;color:#111;border-radius:16px;padding:14px">
+<b style="font-size:16px">Admin Login</b>
+<input id="adminPass" type="password" placeholder="Password: rj123">
+<button onclick="adminLogin()" style="width:100%;padding:11px;background:#111;color:#fff;border-radius:10px;border:none;font-weight:800">LOGIN ADMIN</button>
+<div id="adminContent" style="display:none;margin-top:12px">
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;text-align:center">
+<div style="background:#eef2ff;padding:10px;border-radius:10px"><b id="uCount" style="font-size:16px">1,248</b><br><small>Total Users</small></div>
+<div style="background:#ecfdf5;padding:10px;border-radius:10px"><b style="font-size:16px">342</b><br><small>Online</small></div>
+<div style="background:#fef3c7;padding:10px;border-radius:10px"><b id="globalSpeedTxt" style="font-size:13px">50 Mbps</b><br><small>Global Limit</small></div>
+</div>
+<div style="background:#0f1f38;color:#fff;border-radius:14px;padding:12px;margin-top:12px">
+<b style="font-size:13px">GLOBAL SPEED LIMIT - LAHAT NG SERVER</b>
+<div style="display:flex;gap:8px;margin-top:10px">
+<button onclick="setUnit('Kbps')" id="btnKbps" style="flex:1;padding:10px;border-radius:10px;border:1px solid #334155;background:#1e2e4a;color:#fff;font-weight:800">Kbps</button>
+<button onclick="setUnit('Mbps')" id="btnMbps" style="flex:1;padding:10px;border-radius:10px;border:none;background:#ffbd1f;color:#000;font-weight:800">Mbps</button>
+</div>
+<div style="display:flex;gap:8px;margin-top:10px">
+<input id="globalValue" type="number" value="50" min="0" max="1000" style="flex:1;padding:11px;border-radius:10px;border:none;background:#fff;color:#111;font-weight:800;font-size:16px;text-align:center">
+<span id="globalUnitLabel" style="align-self:center;font-weight:800;min-width:55px">Mbps</span>
+<button onclick="applyGlobal()" style="padding:11px 16px;background:#22c55e;color:#fff;border:none;border-radius:10px;font-weight:800">APPLY</button>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:6px;margin-top:10px">
+<button onclick="quickGlobal(512,'Kbps')" style="padding:8px;border-radius:8px;border:1px solid #334155;background:#1e2e4a;color:#fff;font-size:12px">512 Kbps</button>
+<button onclick="quickGlobal(1,'Mbps')" style="padding:8px;border-radius:8px;border:1px solid #334155;background:#1e2e4a;color:#fff;font-size:12px">1 Mbps</button>
+<button onclick="quickGlobal(10,'Mbps')" style="padding:8px;border-radius:8px;border:1px solid #334155;background:#1e2e4a;color:#fff;font-size:12px">10 Mbps</button>
+<button onclick="quickGlobal(0,'Mbps')" style="padding:8px;border-radius:8px;border:none;background:#ffbd1f;color:#000;font-weight:800;font-size:12px">No Limit</button>
+</div>
+<p style="font-size:11px;color:#94a3b8;margin-top:8px">1 Mbps = 1000 Kbps • 512 Kbps = 0.5 Mbps • 0 = Unlimited</p>
+</div>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px">
+<b style="font-size:13px">ALL LOCATION SERVER - SPEED LIMIT</b>
+<select id="filterCat" onchange="renderAdminServers()" style="padding:7px;border-radius:8px;border:1px solid #ddd;font-size:12px"><option value="ALL">ALL</option><option value="PUBLIC">PUBLIC</option><option value="VIP">VIP</option><option value="PRO">PRO</option><option value="GAMING">GAMING</option></select>
+</div>
+<div id="serverAdminList"></div>
+<div style="border-top:1px solid #eee;margin-top:12px;padding-top:10px">
+<b style="font-size:13px">ADD USER / BROADCAST</b>
+<input id="newUser" placeholder="Username ex: Juan123">
+<select id="userPlan"><option value="FREE">FREE - 512 Kbps Limit</option><option value="VIP">VIP - 50 Mbps Limit</option><option value="PRO">PRO - 100 Mbps / No Limit</option></select>
+<input id="bcast" placeholder="Broadcast message...">
+<button onclick="addUser()" style="width:100%;padding:11px;background:#ffbd1f;border:none;border-radius:10px;font-weight:800;margin-top:4px">ADD USER + SEND BROADCAST</button>
+</div>
+<p id="adminLog" style="font-size:12px;margin-top:10px;color:#333;background:#f8fafc;padding:8px;border-radius:8px">> Admin ready...</p>
+</div>
+</div>
+</div>
+
+<div id="usagePage" class="page">
+<h2 style="color:#ff5a5a;font-size:22px">USAGE</h2>
+<div class="usageCard" style="margin-top:14px"><div style="display:flex;gap:22px"><b style="border-bottom:3px solid #ff5a5a;padding-bottom:6px">DAY</b><span style="color:#94a3b8">WEEK</span><span style="color:#94a3b8">MONTH</span></div><p style="color:#94a3b8;margin-top:12px;font-size:14px">Upgrade to unlock weekly and monthly usage insights.</p></div>
+<div class="usageCard"><h3>Your Highlights</h3><div class="hl"><div><b>2h 07m 03s</b><br><span>Longest Session</span></div><div><b>1.3 MB/s</b><br><span>Peak Speed</span></div><div><b>13d</b><br><span>Active Streak</span></div></div></div>
+<div class="usageCard"><div style="display:flex;justify-content:space-between"><div><h3>Connection Summary</h3><p style="color:#94a3b8;font-size:13px">Nov 30</p></div><div style="text-align:right;color:#ff5a5a;font-size:12px;font-weight:700">65% less traffic<br>than yesterday</div></div><p style="color:#94a3b8;font-size:12px;margin-top:14px">TOTAL TRAFFIC</p><b style="font-size:32px">101.8 MB</b><div class="bar"><i></i><i></i></div><div style="display:flex;justify-content:space-between;font-size:14px"><span>85.9 MB Download</span><span>15.9 MB Upload</span></div></div>
+<div class="usageCard"><h3>Usage Breakdown</h3><div style="display:flex;gap:16px;align-items:center"><div class="donut"><div>Total<br><b>101.8 MB</b></div></div><div style="font-size:13px;line-height:1.6"><span style="color:#ff5a5a">●</span> United States Free 1: 94.4 MB<br><span style="color:#38bdf8">●</span> United Kingdom Free: 7.4 MB</div></div></div>
+</div>
+
+<div class="nav"><div class="navInner">
+<div class="navItem" onclick="showPage('home',this)"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>Tools</div>
+<div class="navItem" id="usageNav" onclick="showPage('usage',this)"><svg viewBox="0 0 24 24"><path d="M3 17l5-6 4 4 5-8 4 4"/></svg>Usage<span class="dotRed"></span></div>
+<div class="startWrap"><button class="startBtn" id="startBtn" onclick="toggleVPN()"><svg viewBox="0 0 24 24"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg><span id="startLabel">START</span></button></div>
+<div class="navItem"><svg viewBox="0 0 24 24"><path d="M6 3h12v18H6zM9 7h6M9 11h6M9 15h6"/></svg>Logs</div>
+<div class="navItem"><svg viewBox="0 0 24 24"><path d="M12 8a4 4 0 100 8 4 4 0 000-8zM4 20l4-4M20 4l-4 4"/></svg>Settings</div>
+</div></div></div>
+
+<div class="sheet" id="sheet" onclick="if(event.target==this)closeSheet()"><div class="sheetBox"><div class="handle"></div><div class="sheetHead"><div><h2>Select Tunnel Protocol</h2><p>Select protocol for connection</p></div><div style="display:flex;gap:10px;align-items:center"><div class="phBtn"><i></i> PH ▾</div></div></div><div class="tabs" id="tabs"></div><div class="list" id="list"></div></div></div>
+<div class="sheet" id="serverSheetWrap" onclick="if(event.target==this)closeServer()"><div class="sheetBox"><div class="handle"></div><div class="sheetHead"><div><h2>Select Server Location</h2><p>Select your desired server</p></div></div><div class="tabs" id="srvTabs"></div><div class="list" id="srvList"></div></div></div>
+
+<script>
+const DATA={
+DITO:[["Any Promo","DITO Data App Boosters + Any Promo","SSL"],["Level-Up Gaming","Level-Up Gaming Promos","V2RAY"],["No Load via iWant TFC Bypass 1","Claim iWant TFC 1GB | High Latency","WS"],["No Load via iWant TFC Bypass 2","Claim iWant TFC 1GB | High Latency","V2RAY"]],
+GLOBE:[["Any Promo","Any Globe Promo","SSL"],["GoSURPRISE","Surprise Share Apps Freebie","HTTP"],["Go+99 with Unli TikTok 1","GlobeONE Exclusive","HTTP"],["UnliGo 1","Works in GoWATCH, GoKOREAN & GoANIME freebies","HTTP"],["UnliGo 2","Works in GoPlay freebies","HTTP"]],
+GOMO:[["No Load Bypass","GOMO 5G No Load Unlimited Bypass","WS"]],
+GTM:[["Any Promo 1","Globe / TM Promos","HTTP"],["GoWATCH 1","Go+ Promos & YouTube promos","SSL"],["MetaverseGo","Selected promos from Globe & TM","HTTP"]],
+SMART:[["GIGA Games 1","GIGA Games Promos","HTTP"],["GIGA WS 1","GIGA Work & Studies Promos","HTTP"],["Power All","Unli Tiktok Everyday Promos","HTTP"],["Unli Data","Unlimited Data Bypass","HTTP"]],
+STS:[["GIGA Stories 1","GIGA Stories Promos","HTTP"],["No Load Bypass 1","Works on Smart, TNT & Sun | Blocking | High Latency","WS"],["TikTok Saya","TikTok Saya Promo","HTTP"]],
+SUN:[["Postpaid 1","Works on FLP Promos","HTTP"],["Postpaid 2","Works on FLP Promos","HTTP"],["Postpaid 3","Works on FLP Promos","HTTP"]],
+TM:[["Any Promo TM 1","TM Promos","HTTP"],["Go+ TM","Go+ Promos","SSL"],["Unli Tiktok TM","TM Unli Tiktok Bypass","WS"]],
+TNT:[["ML 1","ML Promos","HTTP"],["ML 2","ML Promos","HTTP"],["ML 3","ML Promos","HTTP"],["Saya All","Saya All 99 Tiktok","HTTP"],["GIGA Video 1","GIGA Video Promos","HTTP"],["No Load TNT","TNT No Load Bypass","WS"]],
+MISC:[["All Networks - No Load 1","Experimental: Unstable 900 Kbps - 1 Mbps (For backup use only)","V2RAY"],["All Networks - No Load 2","Experimental: Unstable 900 Kbps - 1 Mbps (For backup use only)","V2RAY"],["Cellular at Sea","Cellular at Sea Bypass","SSL"],["Discord","Discord Bypass","HTTP"],["Facebook","Facebook Bypass","HTTP"],["Google","Google Bypass","HTTP"],["YouTube","YouTube Bypass","HTTP"]],
+FAVORITES:[["No Load via iWant TFC Bypass 2","Claim iWant TFC 1GB | High Latency","V2RAY"]]
+};
+const SERVERS=[
+{name:"Netherlands Free 1",desc:"NL, Eygelshoven, EU West, Tom Gewiese",ping:519,usage:"17%",cat:"PUBLIC",flag:"NL",bg:"linear-gradient(180deg,#ae1c28 33%,#fff 33% 66%,#21468b 66%)"},
+{name:"United States Free 1",desc:"US, Buffalo, US East, CentrixNodes LLC",ping:436,usage:"8%",cat:"PUBLIC",flag:"US",bg:"linear-gradient(180deg,#b22234 0 15%,#fff 15% 30%,#b22234 30% 45%,#fff 45% 60%,#b22234 60% 75%,#fff 75% 85%,#b22234 85%)"},
+{name:"United Kingdom Free",desc:"GB, Gloucestershire, EU West, IONOS SE",ping:591,usage:"17%",cat:"PUBLIC",flag:"UK",bg:"linear-gradient(180deg,#012169 50%,#fff 50%)"},
+{name:"Singapore Free 1",desc:"SG, Singapore, Asia, Premium",ping:18,usage:"12%",cat:"PUBLIC",flag:"SG",bg:"linear-gradient(180deg,#ed2939 50%,#fff 50%)"},
+{name:"Canada Free",desc:"CA, Toronto, North America, HostPapa",ping:512,usage:"22%",cat:"PUBLIC",flag:"CA",bg:"linear-gradient(180deg,#ff0000 25%,#fff 25% 75%,#ff0000 75%)"},
+{name:"Germany Free",desc:"DE, Essen, EU West, IONOS SE",ping:540,usage:"19%",cat:"PUBLIC",flag:"DE",bg:"linear-gradient(180deg,#000 33%,#dd0000 33% 66%,#ffce00 66%)"},
+{name:"Spain Free",desc:"ES, Madrid, EU West, arsys.es",ping:560,usage:"25%",cat:"PUBLIC",flag:"ES",bg:"linear-gradient(180deg,#aa151b 25%,#f1bf00 25% 75%,#aa151b 75%)"},
+{name:"Luxembourg Free",desc:"LU, Roost, EU West, FranTech Solutions",ping:580,usage:"14%",cat:"PUBLIC",flag:"LU",bg:"linear-gradient(180deg,#ed2939 33%,#fff 33% 66%,#00a1de 66%)"},
+{name:"Japan VIP 1",desc:"JP, Tokyo, Asia, VIP Gaming",ping:38,usage:"32%",cat:"VIP",flag:"JP",bg:"#fff"},
+{name:"US Gaming PRO",desc:"US, Los Angeles, Gaming Low Ping",ping:45,usage:"45%",cat:"GAMING",flag:"US",bg:"#b22234"},
+{name:"SG Gaming PRO",desc:"SG, Singapore, Gaming Low Ping",ping:22,usage:"28%",cat:"GAMING",flag:"SG",bg:"#ed2939"},
+{name:"US PRO 1",desc:"US, New York, PRO Unlimited",ping:30,usage:"20%",cat:"PRO",flag:"US",bg:"#b22234"},
+];
+let curTab='DITO',curSrvTab='ALL',connected=false,timer=0,tInt,pInt,curPing=436,currentUnit='Mbps';
+let serverLimits={};
+SERVERS.forEach(s=>{ if(s.cat==='PUBLIC') serverLimits[s.name]=512; else if(s.cat==='VIP') serverLimits[s.name]=50000; else serverLimits[s.name]=100000; });
+function formatSpeed(kbps){ if(kbps===0) return "No Limit"; if(kbps>=1000) return (kbps/1000).toFixed(kbps%1000===0?0:1)+" Mbps"; return kbps+" Kbps"; }
+const tabsEl=document.getElementById('tabs');
+Object.keys(DATA).forEach(k=>{let b=document.createElement('button');b.textContent=k;b.onclick=()=>{curTab=k;renderTabs();renderList()};tabsEl.appendChild(b)});
+function renderTabs(){[...tabsEl.children].forEach((c,i)=>c.classList.toggle('on',Object.keys(DATA)[i]==curTab))}
+function renderList(){let l=document.getElementById('list');l.innerHTML='<div class="listTitle">'+curTab+'</div>';DATA[curTab].forEach(it=>{let d=document.createElement('div');d.className='item';d.innerHTML='<div class="docIcon"><div></div></div><div><h4>'+it[0]+'</h4><p>'+it[1]+'</p></div><div class="badge '+it[2]+'">'+it[2]+'</div>';d.onclick=()=>{document.getElementById('protoTitle').textContent=curTab+' - '+it[0];document.getElementById('protoSub').textContent=it[1];closeSheet()};l.appendChild(d)})}
+function openSheet(){document.getElementById('sheet').classList.add('open');renderTabs();renderList()}function closeSheet(){document.getElementById('sheet').classList.remove('open')}
+const srvTabs=document.getElementById('srvTabs');['ALL','PUBLIC','VIP','PRO','GAMING','FAVORITES'].forEach(k=>{let b=document.createElement('button');b.textContent=k;b.onclick=()=>{curSrvTab=k;renderSrvTabs();renderSrvList()};srvTabs.appendChild(b)});
+function renderSrvTabs(){[...srvTabs.children].forEach((c,i)=>c.classList.toggle('on',['ALL','PUBLIC','VIP','PRO','GAMING','FAVORITES'][i]==curSrvTab))}
+function renderSrvList(){let l=document.getElementById('srvList');l.innerHTML='<div class="listTitle">'+(curSrvTab=='ALL'?'ALL SERVERS':'STANDARD - '+curSrvTab)+'</div>';let list=SERVERS.filter(s=>curSrvTab=='ALL'||s.cat==curSrvTab);if(curSrvTab=='FAVORITES')list=[SERVERS[1]];list.forEach(s=>{let d=document.createElement('div');d.className='item'+(s.name=='United States Free 1'?' sel':'');d.innerHTML='<div class="srvFlag" style="background:'+s.bg+';color:'+(s.flag=='JP'?'#000':'#fff')+'">'+s.flag+'</div><div><h4>'+s.name+'</h4><p>'+s.desc+'</p><p style="color:#4ade80">Usage: '+s.usage+' • Limit: '+formatSpeed(serverLimits[s.name])+'</p></div>'+(s.cat!=='PUBLIC' && s.cat!=='GAMING' && s.name!=='US PRO 1' ? '' : '')+'<div class="pingTag">'+s.ping+' ms<br><span style="font-size:9px">LATENCY</span></div>';d.onclick=()=>{pickServer(s)};l.appendChild(d)})}
+function pickServer(s){document.getElementById('serverName').textContent=s.name;document.getElementById('serverDesc').textContent=s.desc;curPing=s.ping;closeServer()}
+function openServer(){document.getElementById('serverSheetWrap').classList.add('open');renderSrvTabs();renderSrvList()}function closeServer(){document.getElementById('serverSheetWrap').classList.remove('open')}
+function showPage(p,el){document.getElementById('homePage').style.display=p=='home'?'block':'none';document.getElementById('usagePage').classList.toggle('show',p=='usage');document.getElementById('usageNav').classList.toggle('active',p=='usage');if(p=='usage')document.getElementById('usagePage').scrollIntoView()}
+function toggleVPN(){
+  if(!window.Android){alert('Open this app in the Android APK to request VPN permission.');return;}
+  if(!connected){window.Android.startVpn();}
+  else{window.Android.stopVpn();}
+}
+function onVpnStatus(status,message){
+  const btn=document.getElementById('startBtn'),label=document.getElementById('startLabel');
+  if(status==='ready'){
+    connected=true;btn.classList.add('stop');label.textContent='STOP';
+    alert(message || 'VPN permission granted. A real tunnel server is not configured yet.');
+  }else if(status==='stopped'||status==='denied'||status==='error'){
+    connected=false;btn.classList.remove('stop');label.textContent='START';
+    if(message) alert(message);
+  }
+}
+
+function runTool(n){alert(n+'\nPing: '+(curPing+Math.floor(Math.random()*8))+' ms\nServer: '+document.getElementById('serverName').textContent)}
+function toggleAdmin(){let p=document.getElementById('adminPanel');p.style.display=p.style.display=='block'?'none':'block'}
+function adminLogin(){if(document.getElementById('adminPass').value=='rj123'){document.getElementById('adminContent').style.display='block';renderAdminServers()}else alert('Wrong Password! Hint: rj123')}
+function setUnit(unit){currentUnit=unit;document.getElementById('btnKbps').style.background=unit==='Kbps'?'#ffbd1f':'#1e2e4a';document.getElementById('btnKbps').style.color=unit==='Kbps'?'#000':'#fff';document.getElementById('btnMbps').style.background=unit==='Mbps'?'#ffbd1f':'#1e2e4a';document.getElementById('btnMbps').style.color=unit==='Mbps'?'#000':'#fff';document.getElementById('globalUnitLabel').textContent=unit;renderAdminServers()}
+function renderAdminServers(){
+  let cat=document.getElementById('filterCat').value;let c=document.getElementById('serverAdminList');c.innerHTML='';
+  SERVERS.filter(s=>cat==='ALL'||s.cat===cat).forEach(s=>{
+    let kbps=serverLimits[s.name];
+    let displayVal = currentUnit==='Mbps' ? (kbps/1000).toFixed(2) : kbps;
+    let d=document.createElement('div');d.style.cssText='border:1px solid #e5e7eb;border-radius:12px;padding:10px;margin:8px 0';
+    d.innerHTML='<div style="display:flex;justify-content:space-between"><b style="font-size:13px">'+s.flag+' '+s.name+'</b><span style="color:#16a34a;font-size:11px;font-weight:700">'+s.cat+' • '+s.usage+' usage</span></div><div style="font-size:11px;color:#666;margin:4px 0">'+s.desc+' • Ping: '+s.ping+' ms</div><div style="display:flex;gap:6px;align-items:center"><input type="number" value="'+displayVal+'" min="0" style="flex:1;padding:9px;border:1px solid #ddd;border-radius:8px;font-weight:800;text-align:center" onchange="updateLimitInput(\''+s.name+'\',this.value)"><select onchange="updateLimitUnit(this.value)" style="padding:9px;border-radius:8px;border:1px solid #ddd;font-weight:800"><option value="Kbps" '+(currentUnit==='Kbps'?'selected':'')+'>Kbps</option><option value="Mbps" '+(currentUnit==='Mbps'?'selected':'')+'>Mbps</option></select><b style="min-width:85px;text-align:right;color:#2563eb;font-size:12px">'+formatSpeed(kbps)+'</b></div><input type="range" min="64" max="100000" step="64" value="'+kbps+'" style="width:100%;margin-top:8px" oninput="updateLimitKbps(\''+s.name+'\',this.value)"><div style="display:flex;gap:5px;margin-top:6px"><button onclick="setSrvLimit(\''+s.name+'\',256)" style="flex:1;padding:7px;border-radius:8px;border:1px solid #ddd;background:#fff;font-size:11px">256 Kbps</button><button onclick="setSrvLimit(\''+s.name+'\',512)" style="flex:1;padding:7px;border-radius:8px;border:1px solid #ddd;background:#fff;font-size:11px">512 Kbps</button><button onclick="setSrvLimit(\''+s.name+'\',1000)" style="flex:1;padding:7px;border-radius:8px;border:1px solid #ddd;background:#fff;font-size:11px">1 Mbps</button><button onclick="setSrvLimit(\''+s.name+'\',10000)" style="flex:1;padding:7px;border-radius:8px;border:1px solid #ddd;background:#fff;font-size:11px">10 Mbps</button><button onclick="setSrvLimit(\''+s.name+'\',0)" style="flex:1;padding:7px;border-radius:8px;border:none;background:#16a34a;color:#fff;font-weight:800;font-size:11px">No Limit</button></div>';
+    c.appendChild(d);
+  });
+}
+function updateLimitInput(name,val){let kbps=currentUnit==='Mbps'?Math.round(val*1000):Math.round(val);serverLimits[name]=kbps;document.getElementById('adminLog').textContent='> Updated '+name+' to '+formatSpeed(kbps);if(window.Android)window.Android.setSpeedLimit(kbps);renderAdminServers()}
+function updateLimitKbps(name,kbps){serverLimits[name]=parseInt(kbps);document.getElementById('adminLog').textContent='> '+name+' : '+formatSpeed(parseInt(kbps));if(window.Android)window.Android.setSpeedLimit(parseInt(kbps))}
+function updateLimitUnit(unit){setUnit(unit)}
+function setSrvLimit(name,kbps){serverLimits[name]=kbps;document.getElementById('adminLog').textContent='> Set '+name+' to '+formatSpeed(kbps);if(window.Android)window.Android.setSpeedLimit(kbps);renderAdminServers();renderSrvList()}
+function quickGlobal(val,unit){document.getElementById('globalValue').value=val;setUnit(unit);applyGlobal()}
+function applyGlobal(){let v=parseFloat(document.getElementById('globalValue').value)||0;let kbps=currentUnit==='Mbps'?Math.round(v*1000):Math.round(v);SERVERS.forEach(s=>serverLimits[s.name]=kbps);document.getElementById('globalSpeedTxt').textContent=formatSpeed(kbps);document.getElementById('adminLog').textContent='> GLOBAL limit set to '+formatSpeed(kbps)+' for ALL '+SERVERS.length+' servers';if(window.Android)window.Android.setSpeedLimit(kbps);renderAdminServers()}
+function addUser(){let u=document.getElementById('newUser').value||'NewUser';let plan=document.getElementById('userPlan').value;let limit=plan==='FREE'?'512 Kbps':plan==='VIP'?'50 Mbps':'No Limit';document.getElementById('adminLog').textContent='> Added user: '+u+' | Plan: '+plan+' | Limit: '+limit+' | Broadcast: '+document.getElementById('bcast').value;alert('User Added: '+u+'\nPlan: '+plan+'\nSpeed Limit: '+limit)}
+function onVpnStatus(status,ping,down,up){document.getElementById('pingTxt').innerHTML=ping+' <span>ms</span>';document.getElementById('downTxt').innerHTML=down+' <span>Mbps</span>';document.getElementById('upTxt').textContent=up}
+renderTabs();renderList();renderSrvTabs();renderSrvList();
+</script>
+</body>
+</html>

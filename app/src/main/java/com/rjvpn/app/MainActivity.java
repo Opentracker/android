@@ -1,0 +1,60 @@
+package com.rjvpn.app;
+
+import android.app.Activity;
+import android.content.Intent;
+import android.net.VpnService;
+import android.os.Bundle;
+import android.webkit.WebChromeClient;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import android.webkit.JavascriptInterface;
+import android.widget.Toast;
+
+public class MainActivity extends Activity {
+    private static final int VPN_REQUEST = 7001;
+    private WebView web;
+    @Override public void onCreate(Bundle state) {
+        super.onCreate(state);
+        web = new WebView(this);
+        web.getSettings().setJavaScriptEnabled(true);
+        web.getSettings().setDomStorageEnabled(true);
+        web.setWebViewClient(new WebViewClient());
+        web.setWebChromeClient(new WebChromeClient());
+        web.addJavascriptInterface(new Bridge(), "Android");
+        setContentView(web);
+        web.loadUrl("file:///android_asset/index.html");
+    }
+    private void jsStatus(String status, String message) {
+        String safe = message.replace("\\", "\\\\").replace("'", "\\'");
+        runOnUiThread(() -> web.evaluateJavascript("onVpnStatus('" + status + "','" + safe + "')", null));
+    }
+    private class Bridge {
+        @JavascriptInterface public void startVpn() {
+            runOnUiThread(() -> {
+                Intent prepare = VpnService.prepare(MainActivity.this);
+                if (prepare != null) startActivityForResult(prepare, VPN_REQUEST);
+                else startVpnService();
+            });
+        }
+        @JavascriptInterface public void stopVpn() {
+            stopService(new Intent(MainActivity.this, RjVpnService.class));
+            jsStatus("stopped", "VPN status notification stopped.");
+        }
+    }
+    private void startVpnService() {
+        Intent service = new Intent(this, RjVpnService.class);
+        service.setAction(RjVpnService.ACTION_START);
+        if (android.os.Build.VERSION.SDK_INT >= 26) startForegroundService(service); else startService(service);
+        jsStatus("ready", "VPN permission granted. Notification is active, but no VPN tunnel server is configured yet.");
+    }
+    @Override protected void onActivityResult(int request, int result, Intent data) {
+        super.onActivityResult(request, result, data);
+        if (request == VPN_REQUEST) {
+            if (result == RESULT_OK) startVpnService();
+            else jsStatus("denied", "VPN permission was not granted.");
+        }
+    }
+    @Override public void onBackPressed() {
+        if (web != null && web.canGoBack()) web.goBack(); else super.onBackPressed();
+    }
+}
